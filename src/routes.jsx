@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
-import Movie from "./pages/Movie";
+import MovieDetails from "./pages/MovieDetails";
 import Header from "./components/Header";
 import Error from "./pages/Error";
 
@@ -11,7 +11,7 @@ function RoutesApp() {
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/movie/:id" element={<Movie />} />
+        <Route path="/movie/:id" element={<MovieDetails />} />
         <Route path="*" element={<Error />} />
       </Routes>
     </BrowserRouter>
