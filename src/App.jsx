@@ -1,4 +1,6 @@
+import { useEffect } from "react";
 import RoutesApp from "./routes";
+import api from "./services/api";
 
 function App() {
   return (
