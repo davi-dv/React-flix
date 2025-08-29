@@ -38,6 +38,23 @@ function MovieDetails() {
     );
   }
 
+  function saveMovie() {
+    const movies = localStorage.getItem("@reactflix");
+    let moviesSaved = JSON.parse(movies) || [];
+
+    const hasMovie = moviesSaved.some(
+      (movieCurrent) => movieCurrent.id === movie.id
+    );
+
+    if (hasMovie) {
+      alert("Esse filme já está salvo!");
+      return;
+    }
+    moviesSaved.push(movie);
+    localStorage.setItem("@reactflix", JSON.stringify(moviesSaved));
+    alert("Filme salvo com sucesso!");
+  }
+
   return (
     <div className="movie-info">
       <h1>{movie.title}</h1>
@@ -50,7 +67,7 @@ function MovieDetails() {
       <strong>Avaliação: {movie.vote_average}</strong>
 
       <div className="area-buttons">
-        <button>Salvar</button>
+        <button onClick={() => saveMovie()}>Salvar</button>
         <button>
           <a
             href={`https://www.youtube.com/results?search_query=${movie.title} Trailer`}
