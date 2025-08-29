@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import api from "../../services/api";
 import "./movie-details.css";
 
 function MovieDetails() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [movie, setMovie] = useState({});
   const [loading, setLoading] = useState(true);
 
@@ -18,7 +19,8 @@ function MovieDetails() {
       });
       setMovie(response?.data);
     } catch (error) {
-      console.log("filme não encontrado!");
+      navigate("/", { replace: true });
+      return;
     } finally {
       setLoading(false);
     }
@@ -50,7 +52,13 @@ function MovieDetails() {
       <div className="area-buttons">
         <button>Salvar</button>
         <button>
-          <a href="#">Trailer</a>
+          <a
+            href={`https://www.youtube.com/results?search_query=${movie.title} Trailer`}
+            target="blank"
+            rel="external"
+          >
+            Trailer
+          </a>
         </button>
       </div>
     </div>
